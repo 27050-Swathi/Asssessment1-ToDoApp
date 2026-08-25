@@ -6,6 +6,7 @@
         ViewTodo,
         DeleteTodo,
         UpdateTodo,
+        ViewCalender,
         LogOut,
     }
 }

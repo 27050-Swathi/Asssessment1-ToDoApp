@@ -10,5 +10,7 @@ namespace Assessment1_ToDoApp.Persistence.Interfaces
 
         void DeleteTodo(Todo todo);
         bool UpdateTodo(Todo todo);
+
+        IEnumerable<Todo> GetTodosByDateRange(Guid userId, DateTime startDate, DateTime endDate);
     }
 }

@@ -25,25 +25,35 @@ namespace Assessment1_ToDoApp.Controller
             while (isRunning)
             {
                 UserOperations option = _consoleView.DisplayUserOperations();
-                switch (option)
+                try
                 {
-                    case UserOperations.AddTodo:
-                        this.HandleAddTodo(user);
-                        break;
-                    case UserOperations.ViewTodo:
-                        this.HandleViewTodo(user);
-                        break;
-                    case UserOperations.DeleteTodo:
-                        this.HandleDeleteTodo(user);
-                        break;
-                    case UserOperations.UpdateTodo:
-                        this.HandleUpdateTodo(user);
-                        break;
-                    case UserOperations.LogOut:
-                        isRunning = false;
-                        break;
+                    switch (option)
+                    {
+                        case UserOperations.AddTodo:
+                            this.HandleAddTodo(user);
+                            break;
+                        case UserOperations.ViewTodo:
+                            this.HandleViewTodo(user);
+                            break;
+                        case UserOperations.DeleteTodo:
+                            this.HandleDeleteTodo(user);
+                            break;
+                        case UserOperations.UpdateTodo:
+                            this.HandleUpdateTodo(user);
+                            break;
+                        case UserOperations.ViewCalender:
+                            this.HandleViewCalendar(user);
+                            break;
+                        case UserOperations.LogOut:
+                            isRunning = false;
+                            break;
+                    }
+                    _consoleView.CleanConsole();
                 }
-                _consoleView.CleanConsole();
+                catch(ArgumentException ex)
+                {
+                    _consoleView.ShowMessage($"{ex.Message}");
+                }
             }
         }
 
@@ -199,5 +209,31 @@ namespace Assessment1_ToDoApp.Controller
                 _consoleView.DisplayUserTodos(todoLists);
             }
         }
+
+        private void HandleViewCalendar(User user)
+        {
+            _consoleView.ShowMessage("Choose period type: day / month / year");
+            string periodType = _consoleView.GetStringInput("Choose a type: ");
+
+            _consoleView.ShowMessage("Enter reference date: ");
+            DateTime referenceDate;
+            if (!DateTime.TryParse(_consoleView.GetStringInput("Enter a date: "), out referenceDate))
+            {
+                _consoleView.ShowMessage("Invalid date format.");
+                return;
+            }
+
+            var todos = _toDoService.GetTodosForPeriod(user.UserId, periodType, referenceDate);
+
+            if (!todos.Any())
+            {
+                _consoleView.ShowMessage("No tasks found for the selected period.");
+            }
+            else
+            {
+                _consoleView.DisplayUserTodos(todos);
+            }
+        }
+
     }
 }

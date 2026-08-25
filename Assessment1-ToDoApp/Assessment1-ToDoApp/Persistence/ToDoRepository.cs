@@ -51,5 +51,10 @@ namespace Assessment1_ToDoApp.Persistence
             _todoManager.SaveData(todos);
             return true;
         }
+
+        public IEnumerable<Todo> GetTodosByDateRange(Guid userId, DateTime startDate, DateTime endDate)
+        {
+            return _todoManager.LoadData().Where(t => t.UserId == userId && t.Date.Date >= startDate.Date && t.Date.Date <= endDate.Date);
+        }
     }
 }

@@ -76,6 +76,33 @@ namespace Assessment1_ToDoApp.Service
             return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Pending);
         }
 
+
+        public IEnumerable<Todo> GetTodosForPeriod(Guid userId, string periodType, DateTime referenceDate)
+        {
+            DateTime startDate;
+            DateTime endDate;
+
+            switch (periodType.ToLower())
+            {
+                case "day":
+                    startDate = referenceDate.Date;
+                    endDate = referenceDate.Date;
+                    break;
+                case "month":
+                    startDate = new DateTime(referenceDate.Year, referenceDate.Month, 1);
+                    endDate = startDate.AddMonths(1).AddDays(-1);
+                    break;
+                case "year":
+                    startDate = new DateTime(referenceDate.Year, 1, 1);
+                    endDate = new DateTime(referenceDate.Year, 12, 31);
+                    break;
+                default:
+                    throw new ArgumentException("Invalid period type. Use 'day', 'month', or 'year'.");
+            }
+
+            return _todoRepo.GetTodosByDateRange(userId, startDate, endDate);
+        }
+
         private Todo CreateCopy(Todo todo)
         {
             return new Todo()
