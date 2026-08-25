@@ -36,6 +36,10 @@ namespace Assessment1_ToDoApp.Service
         {
             return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Completed);
         }
+        public IEnumerable<Todo> GetPendingTodos(Guid id)
+        {
+            return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Pending);
+        }
 
         public bool DeleteTodo(Guid choice, Guid userId )
         {
@@ -63,7 +67,7 @@ namespace Assessment1_ToDoApp.Service
                 return false;
             }
             
-            Todo newTodo = new Todo() { Heading = heading, Description = description, Status = status, Date = date, UserId = userId };
+            Todo newTodo = new Todo() { Heading = heading, Description = description, Status = status, Date = date, UserId = userId , ToDoId = updateTodo.ToDoId};
             if (_todoRepo.UpdateTodo(newTodo))
             {
                 return true;
@@ -71,11 +75,6 @@ namespace Assessment1_ToDoApp.Service
             this.Message = "To do not found";
             return false;
         }
-        public IEnumerable<Todo> GetPendingTodos(Guid id)
-        {
-            return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Pending);
-        }
-
 
         public IEnumerable<Todo> GetTodosForPeriod(Guid userId, string periodType, DateTime referenceDate)
         {

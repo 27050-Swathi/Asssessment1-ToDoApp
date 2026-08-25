@@ -18,6 +18,10 @@ namespace Assessment1_ToDoApp.Persistence.FileManager
             };
         }
 
+        /// <summary>
+        /// Loads data from the file.
+        /// </summary>
+        /// <returns>List of data</returns>
         public IEnumerable<T> LoadData()
         {
             if (!File.Exists(_filePath))
@@ -35,6 +39,10 @@ namespace Assessment1_ToDoApp.Persistence.FileManager
             return JsonSerializer.Deserialize<List<T>>(jsonValues, _options) ?? new List<T>();
         }
 
+        /// <summary>
+        /// Stores data into the file.
+        /// </summary>
+        /// <param name="list">Todo list.</param>
         public void SaveData(IEnumerable<T> list)
         {
             string jsonValues = JsonSerializer.Serialize(list, _options);

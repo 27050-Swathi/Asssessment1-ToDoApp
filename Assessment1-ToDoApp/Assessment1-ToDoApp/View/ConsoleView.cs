@@ -52,7 +52,7 @@ namespace Assessment1_ToDoApp.View
 
         public ViewOptions DisplayViewOperations()
         {
-            this.ShowMessage($"1. View all todos\n2. View Completed todos\n3. View Pending todos\n4.Exit");
+            this.ShowMessage($"1. View all todos\n2. View Completed todos\n3. View Pending todos\n4. Exit");
             return this.TryParseEnum<ViewOptions>("Choose an option: ");
         }
 
@@ -83,7 +83,7 @@ namespace Assessment1_ToDoApp.View
 
         public Recurrence GetRecurrence(string message)
         {
-            this.ShowMessage($"{message}\n1. Daily\n2. Weekly\n3. Monthly\n4. Yearly");
+            this.ShowMessage($"1. Daily\n2. Weekly\n3. Monthly\n4. Yearly");
             return this.TryParseEnum<Recurrence>(message);
         }
 
