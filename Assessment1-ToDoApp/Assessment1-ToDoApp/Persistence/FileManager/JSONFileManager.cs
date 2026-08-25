@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Assessment1_ToDoApp.Persistence.FileManager
 {
@@ -12,7 +13,8 @@ namespace Assessment1_ToDoApp.Persistence.FileManager
             _filePath = filePath;
             _options = new JsonSerializerOptions()
             {
-                WriteIndented = true
+                WriteIndented = true,
+                Converters = {new JsonStringEnumConverter()}
             };
         }
 

@@ -1,0 +1,66 @@
+﻿using Assessment1_ToDoApp.Service;
+using Assessment1_ToDoApp.Models;
+using Assessment1_ToDoApp.Models.Enums;
+using Assessment1_ToDoApp.View;
+
+namespace Assessment1_ToDoApp.Controller
+{
+    public class ToDoController
+    {
+        private readonly ToDoService _toDoService;
+        private readonly ConsoleView _consoleView;
+
+        public ToDoController(ToDoService toDoService, ConsoleView consoleView)
+        {
+            _toDoService = toDoService;
+            _consoleView = consoleView;
+        }
+
+        public void InitiateProcess(User user)
+        {
+            _consoleView.ShowMessage("-------- WELCOME ---------");
+            IEnumerable<Todo> todoLists = _toDoService.GetAllTodos(user.UserId);
+            if(!todoLists.Any())
+            {
+                _consoleView.ShowMessage("No todos found to display");
+            }
+            else
+            {
+                _consoleView.DisplayUserTodos(todoLists);
+            }
+
+            bool isRunning = true;
+            while (isRunning)
+            {
+                UserOperations option = _consoleView.DisplayUserOperations();
+                switch (option)
+                {
+                    case UserOperations.AddTodo:
+                        this.HandleAddTodo(user);
+                        break;
+                    case UserOperations.LogOut:
+                        isRunning = false;
+                        break;
+                }
+                _consoleView.CleanConsole();
+            }
+        }
+
+        private void HandleAddTodo(User user)
+        {
+            string title = _consoleView.GetStringInput("Enter title: ");
+            string description = _consoleView.GetStringInput("Enter description: ");
+            DateTime date = _consoleView.GetDate("Enter date to add: ");
+            Recurrence recurrence = _consoleView.GetRecurrence("Choose a recurrence type to follow: ");
+
+            if(_toDoService.AddTodo(title, description, date, recurrence, user.UserId))
+            {
+                _consoleView.ShowMessage("Todo added successfully.");
+            }
+            else
+            {
+                _consoleView.ShowMessage(_toDoService.Message);
+            }
+        }
+    }
+}
