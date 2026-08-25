@@ -23,7 +23,7 @@ namespace Assessment1_ToDoApp.Persistence
 
         public User? GetUserByEmail(string email)
         {
-            return _userInfos.FirstOrDefault(e => e.Email == email);
+            return _userManager.LoadData().FirstOrDefault(e => e.Email == email);
         }
 
     }

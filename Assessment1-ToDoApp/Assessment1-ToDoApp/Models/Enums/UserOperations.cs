@@ -4,8 +4,8 @@
     {
         AddTodo = 1,
         ViewTodo,
-        UpdateTodo,
         DeleteTodo,
+        UpdateTodo,
         LogOut,
     }
 }

@@ -23,7 +23,20 @@ namespace Assessment1_ToDoApp.Persistence
 
         public IEnumerable<Todo> GetAllTodos(Guid id)
         {
-            return _todos.Where(i => i.UserId == id);
+            return _todoManager.LoadData().Where(i => i.UserId == id);
         }
+
+        public IEnumerable<Todo> GetToDoByStatus(Func<Todo, bool> predicate)
+        {
+            return _todoManager.LoadData().Where(predicate);
+        }
+
+        public void DeleteTodo(Todo todo)
+        {
+            var todos = _todoManager.LoadData().ToList();
+            _todos.RemoveAll(t => t.ToDoId == todo.ToDoId);
+            _todoManager.SaveData(_todos);
+        }
+
     }
 }
