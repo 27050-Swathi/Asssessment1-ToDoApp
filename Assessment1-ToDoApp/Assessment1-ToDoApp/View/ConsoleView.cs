@@ -1,5 +1,7 @@
 ﻿using Assessment1_ToDoApp.Models.Enums;
 using Assessment1_ToDoApp.Validation;
+using Assessment1_ToDoApp.Models;
+
 namespace Assessment1_ToDoApp.View
 {
     public class ConsoleView
@@ -9,6 +11,42 @@ namespace Assessment1_ToDoApp.View
             this.ShowMessage("--------- WELCOME TO TO-DO ----------------");
             this.ShowMessage("1. Register\n2. Login");
             return this.TryParseEnum<AuthenticationOptions>("Choose an option: ");
+        }
+
+        public UserOperations DisplayUserOperations()
+        {
+            this.ShowMessage("------------ WELCOME ---------------");
+            this.ShowMessage("1.Add Todo\n2.View ToDo\n3.Delete ToDo\n4.UpdateToDo\n5.Logout");
+            return this.TryParseEnum<UserOperations>("Choose an option: ");
+        }
+
+        public void DisplayUserTodos(IEnumerable<Todo> todos)
+        {
+            int index = 1;
+            foreach (Todo todo in todos)
+            {
+                Console.WriteLine($"{index++}." + $"Todo Title: {todo.Heading}, " + $"Todo Description: {todo.Description}, " +
+                    $"Todo Status: {todo.Status}, " +  $"Todo Recurrence: {todo.Recurrence}" );
+            }
+        }
+        public DateTime GetDate(string message)
+        {
+            while (true)
+            {
+                Console.Write(message);
+                string input = this.ReadInput();
+                if(DateTime.TryParse(input, out DateTime date) && InputValidator.HasValue(input))
+                {
+                    return date;
+                }
+                this.ShowMessage("Enter a valid input");
+            }
+        }
+
+        public Recurrence GetRecurrence(string message)
+        {
+            this.ShowMessage($"{message}\n1. Daily\n2. Weekly\n3. Monthly\n4. Yearly");
+            return this.TryParseEnum<Recurrence>(message);
         }
 
         private T TryParseEnum<T>(string prompt)

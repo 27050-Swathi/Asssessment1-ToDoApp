@@ -1,5 +1,6 @@
 ﻿using Assessment1_ToDoApp.Service;
 using Assessment1_ToDoApp.View;
+using Assessment1_ToDoApp.Models;
 using Assessment1_ToDoApp.Models.Enums;
 namespace Assessment1_ToDoApp.Controller
 {
@@ -7,11 +8,13 @@ namespace Assessment1_ToDoApp.Controller
     {
         private readonly AuthenticationService _authService;
         private readonly ConsoleView _consoleView;
+        private readonly ToDoController _toDoController;
 
-        public AuthenticationController(AuthenticationService authService, ConsoleView consoleView)
+        public AuthenticationController(AuthenticationService authService, ConsoleView consoleView, ToDoController toDoController)
         {
             _authService = authService;
             _consoleView = consoleView;
+            _toDoController = toDoController;
         }
 
         public void StartEntryOperation()
@@ -53,9 +56,11 @@ namespace Assessment1_ToDoApp.Controller
         {
             string email = _consoleView.GetStringInput("Enter email: ");
             string password = _consoleView.GetStringInput("Enter password: ");
-            if(_authService.TryLoginUser(email, password))
+            User? user = _authService.GetUserByEmail(email);
+            if (_authService.TryLoginUser(email, password))
             {
                 _consoleView.ShowMessage("Login successful");
+                _toDoController.InitiateProcess(user!);
             }
             else
             {
