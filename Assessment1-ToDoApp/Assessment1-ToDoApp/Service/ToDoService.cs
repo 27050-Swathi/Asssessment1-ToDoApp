@@ -32,6 +32,28 @@ namespace Assessment1_ToDoApp.Service
             return true;
         }
 
+        public IEnumerable<Todo> GetCompletedTodos(Guid id)
+        {
+            return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Completed);
+        }
+
+        public bool DeleteTodo(Guid choice, Guid userId )
+        {
+            Todo? deleteTodo = _todoRepo.GetAllTodos(userId).FirstOrDefault(t => t.ToDoId == choice);
+            if(deleteTodo == null)
+            {
+                this.Message = "To do not found";
+                return false;
+            }
+            _todoRepo.DeleteTodo(deleteTodo);
+            return true;
+        }
+
+        public IEnumerable<Todo> GetPendingTodos(Guid id)
+        {
+            return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Pending);
+        }
+
         private Todo CreateCopy(Todo todo)
         {
             return new Todo()

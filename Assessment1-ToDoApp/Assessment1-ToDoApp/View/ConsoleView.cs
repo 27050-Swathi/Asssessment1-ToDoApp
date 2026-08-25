@@ -20,8 +20,30 @@ namespace Assessment1_ToDoApp.View
             return this.TryParseEnum<UserOperations>("Choose an option: ");
         }
 
+        public int GetId()
+        {
+            while (true)
+            {
+                Console.Write("Enter index to delete: ");
+                string input = this.ReadInput();
+                if(int.TryParse(input, out int value))
+                {
+                    return value;
+                }
+                this.ShowMessage("Enter a valid integer index");
+            }
+        } 
+
+        public ViewOptions DisplayViewOperations()
+        {
+            this.ShowMessage($"1. View all todos\n2. View Completed todos\n3. View Pending todos\n 4.Exit");
+            return this.TryParseEnum<ViewOptions>("Choose an option: ");
+        }
+
         public void DisplayUserTodos(IEnumerable<Todo> todos)
         {
+            Console.WriteLine("=================================");
+            Console.WriteLine("-----------------Your Todo List--------------");
             int index = 1;
             foreach (Todo todo in todos)
             {

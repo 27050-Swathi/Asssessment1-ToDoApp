@@ -19,15 +19,7 @@ namespace Assessment1_ToDoApp.Controller
         public void InitiateProcess(User user)
         {
             _consoleView.ShowMessage("-------- WELCOME ---------");
-            IEnumerable<Todo> todoLists = _toDoService.GetAllTodos(user.UserId);
-            if(!todoLists.Any())
-            {
-                _consoleView.ShowMessage("No todos found to display");
-            }
-            else
-            {
-                _consoleView.DisplayUserTodos(todoLists);
-            }
+            DisplayAllTodos(user);
 
             bool isRunning = true;
             while (isRunning)
@@ -37,6 +29,12 @@ namespace Assessment1_ToDoApp.Controller
                 {
                     case UserOperations.AddTodo:
                         this.HandleAddTodo(user);
+                        break;
+                    case UserOperations.ViewTodo:
+                        this.HandleViewTodo(user);
+                        break;
+                    case UserOperations.DeleteTodo:
+                        this.HandleDeleteTodo(user);
                         break;
                     case UserOperations.LogOut:
                         isRunning = false;
@@ -60,6 +58,91 @@ namespace Assessment1_ToDoApp.Controller
             else
             {
                 _consoleView.ShowMessage(_toDoService.Message);
+            }
+        }
+
+        private void HandleViewTodo(User user)
+        {
+            IEnumerable<Todo> todos = _toDoService.GetAllTodos(user.UserId);
+            if (!todos.Any())
+            {
+                _consoleView.ShowMessage("No todos to display");
+                return;
+            }
+            bool isRunning = true;
+            while (true)
+            {
+                ViewOptions option = _consoleView.DisplayViewOperations();
+                switch (option)
+                {
+                    case ViewOptions.ViewAll:
+                        _consoleView.DisplayUserTodos(todos);
+                        break;
+                    case ViewOptions.ViewCompleted:
+                        IEnumerable<Todo> completedTodo = _toDoService.GetCompletedTodos(user.UserId);
+                        if (!completedTodo.Any())
+                        {
+                            _consoleView.ShowMessage("No completed todos");
+                            return;
+                        }
+                        _consoleView.DisplayUserTodos(_toDoService.GetCompletedTodos(user.UserId));
+                        break;
+                    case ViewOptions.ViewPending:
+                        IEnumerable<Todo> pendingTodo = _toDoService.GetCompletedTodos(user.UserId);
+                        if (!pendingTodo.Any())
+                        {
+                            _consoleView.ShowMessage("No pending todos");
+                            return;
+                        }
+                        _consoleView.DisplayUserTodos(_toDoService.GetPendingTodos(user.UserId));
+                        break;
+                    case ViewOptions.Exit:
+                        isRunning = false;
+                        return;
+                }
+                _consoleView.CleanConsole();
+            }
+        }
+
+        private void HandleDeleteTodo(User user)
+        {
+            IEnumerable<Todo> todoLists = _toDoService.GetAllTodos(user.UserId);
+            if (!todoLists.Any())
+            {
+                _consoleView.ShowMessage("No todos found to display");
+            }
+            else
+            {
+                _consoleView.DisplayUserTodos(todoLists);
+            }
+            int choice = _consoleView.GetId();
+            if (choice < 1 || choice > todoLists.Count())
+            {
+                _consoleView.ShowMessage("Invalid selection.");
+                return;
+            }
+            Todo selectedTodo = todoLists.ElementAt(choice - 1);
+            if (_toDoService.DeleteTodo(selectedTodo.ToDoId, user.UserId))
+            {
+                _consoleView.ShowMessage("To Do deleted successfully.");
+            }
+            else
+            {
+                _consoleView.ShowMessage(_toDoService.Message);
+            }
+            
+        }
+
+        private void DisplayAllTodos(User user)
+        {
+            IEnumerable<Todo> todoLists = _toDoService.GetAllTodos(user.UserId);
+            if (!todoLists.Any())
+            {
+                _consoleView.ShowMessage("No todos found to display");
+            }
+            else
+            {
+                _consoleView.DisplayUserTodos(todoLists);
             }
         }
     }
