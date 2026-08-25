@@ -15,7 +15,7 @@ namespace Assessment1_ToDoApp.View
 
         public UserOperations DisplayUserOperations()
         {
-            this.ShowMessage("1.Add Todo\n2.View ToDo\n3.Delete ToDo\n4.UpdateToDo\n5.Logout");
+            this.ShowMessage("1.Add Todo\n2.View ToDo\n3.Delete ToDo\n4.Update ToDo\n5.View Calender\n6.Logout");
             return this.TryParseEnum<UserOperations>("Choose an option: ");
         }
 
@@ -65,6 +65,7 @@ namespace Assessment1_ToDoApp.View
                 Console.WriteLine($"{index++}." + $"Todo Title: {todo.Heading}, " + $"Todo Description: {todo.Description}, " +
                     $"Todo Status: {todo.Status}, " +  $"Todo Recurrence: {todo.Recurrence}" );
             }
+            this.ShowMessage("---------------------------------------------------");
         }
         public DateTime GetDate(string message)
         {
