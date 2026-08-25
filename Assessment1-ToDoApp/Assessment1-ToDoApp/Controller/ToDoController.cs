@@ -36,6 +36,9 @@ namespace Assessment1_ToDoApp.Controller
                     case UserOperations.DeleteTodo:
                         this.HandleDeleteTodo(user);
                         break;
+                    case UserOperations.UpdateTodo:
+                        this.HandleUpdateTodo(user);
+                        break;
                     case UserOperations.LogOut:
                         isRunning = false;
                         break;
@@ -70,7 +73,7 @@ namespace Assessment1_ToDoApp.Controller
                 return;
             }
             bool isRunning = true;
-            while (true)
+            while (isRunning)
             {
                 ViewOptions option = _consoleView.DisplayViewOperations();
                 switch (option)
@@ -131,6 +134,57 @@ namespace Assessment1_ToDoApp.Controller
                 _consoleView.ShowMessage(_toDoService.Message);
             }
             
+        }
+
+        private void HandleUpdateTodo(User user)
+        {
+            IEnumerable<Todo> todoLists = _toDoService.GetAllTodos(user.UserId);
+            if (!todoLists.Any())
+            {
+                _consoleView.ShowMessage("No todos found to display");
+            }
+            else
+            {
+                _consoleView.DisplayUserTodos(todoLists);
+            }
+            int choice = _consoleView.GetId();
+            if (choice < 1 || choice > todoLists.Count())
+            {
+                _consoleView.ShowMessage("Invalid selection.");
+                return;
+            }
+            Todo selectedTodo = todoLists.ElementAt(choice - 1);
+            string heading = selectedTodo.Heading;
+            string description = selectedTodo.Description;
+            TodoStatus status = selectedTodo.Status;
+            DateTime date = selectedTodo.Date;
+            Recurrence recurrence = selectedTodo.Recurrence;
+
+            if(_consoleView.EditParameter("Do you want to edit heading(Y/N)?"))
+            {
+               heading = _consoleView.GetStringInput("Enter heading: ");
+            }
+            if (_consoleView.EditParameter("Do you want to edit description(Y/N)?"))
+            {
+                description = _consoleView.GetStringInput("Enter description: ");
+            }
+            if (_consoleView.EditParameter("Do you want to change status(Y/N)?"))
+            {
+                status = TodoStatus.Completed;
+            }
+            if (_consoleView.EditParameter("Do you want to change date(Y/N)?"))
+            {
+                date = _consoleView.GetDate("Enter a date: ");
+            }
+
+            if(_toDoService.UpdateTodo(heading, description, status, date, selectedTodo.ToDoId, user.UserId))
+            {
+                _consoleView.ShowMessage("Todo updated successfuly.");
+            }
+            else
+            {
+                _consoleView.ShowMessage(_toDoService.Message);
+            }
         }
 
         private void DisplayAllTodos(User user)

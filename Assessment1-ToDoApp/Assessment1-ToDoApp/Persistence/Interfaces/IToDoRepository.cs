@@ -9,5 +9,6 @@ namespace Assessment1_ToDoApp.Persistence.Interfaces
         IEnumerable<Todo> GetToDoByStatus(Func<Todo, bool> predicate);
 
         void DeleteTodo(Todo todo);
+        bool UpdateTodo(Todo todo);
     }
 }

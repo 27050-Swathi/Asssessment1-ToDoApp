@@ -26,7 +26,15 @@ namespace Assessment1_ToDoApp
 
             ToDoController todoController = new ToDoController(todoService, consoleView);
             AuthenticationController authController = new AuthenticationController(authService, consoleView, todoController);
-            authController.StartEntryOperation();
+
+            try
+            {
+                authController.StartEntryOperation();
+            }
+            catch(Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
         }
     }
 }

@@ -15,16 +15,32 @@ namespace Assessment1_ToDoApp.View
 
         public UserOperations DisplayUserOperations()
         {
-            this.ShowMessage("------------ WELCOME ---------------");
             this.ShowMessage("1.Add Todo\n2.View ToDo\n3.Delete ToDo\n4.UpdateToDo\n5.Logout");
             return this.TryParseEnum<UserOperations>("Choose an option: ");
         }
 
+        public bool EditParameter(string message)
+        {
+            while (true)
+            {
+                Console.WriteLine(message);
+                string input = this.ReadInput().ToUpper();
+                if (input == "Y")
+                {
+                    return true;
+                }
+                else if (input == "N")
+                {
+                    return false;
+                }
+                this.ShowMessage("Enter a valid choice");
+            }
+        }
         public int GetId()
         {
             while (true)
             {
-                Console.Write("Enter index to delete: ");
+                Console.Write("Enter index: ");
                 string input = this.ReadInput();
                 if(int.TryParse(input, out int value))
                 {
@@ -36,14 +52,13 @@ namespace Assessment1_ToDoApp.View
 
         public ViewOptions DisplayViewOperations()
         {
-            this.ShowMessage($"1. View all todos\n2. View Completed todos\n3. View Pending todos\n 4.Exit");
+            this.ShowMessage($"1. View all todos\n2. View Completed todos\n3. View Pending todos\n4.Exit");
             return this.TryParseEnum<ViewOptions>("Choose an option: ");
         }
 
         public void DisplayUserTodos(IEnumerable<Todo> todos)
         {
-            Console.WriteLine("=================================");
-            Console.WriteLine("-----------------Your Todo List--------------");
+            Console.WriteLine("---------------Your Todo List--------------");
             int index = 1;
             foreach (Todo todo in todos)
             {

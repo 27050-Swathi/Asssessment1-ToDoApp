@@ -38,5 +38,18 @@ namespace Assessment1_ToDoApp.Persistence
             _todoManager.SaveData(_todos);
         }
 
+        public bool UpdateTodo(Todo todo)
+        {
+            var todos = _todoManager.LoadData().ToList();
+            int index = todos.FindIndex(t => t.ToDoId == todo.ToDoId);
+            if(index == -1)
+            {
+                return false;
+            }
+            todos[index] = todo;
+
+            _todoManager.SaveData(todos);
+            return true;
+        }
     }
 }

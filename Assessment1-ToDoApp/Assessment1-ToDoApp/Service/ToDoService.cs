@@ -49,6 +49,28 @@ namespace Assessment1_ToDoApp.Service
             return true;
         }
 
+        public bool UpdateTodo(string heading, string description, TodoStatus status, DateTime date, Guid choice, Guid userId)
+        {
+            Todo? updateTodo = _todoRepo.GetAllTodos(userId).FirstOrDefault(t => t.ToDoId == choice);
+            if(updateTodo == null)
+            {
+                this.Message = "To do not found";
+                return false;
+            }
+            if (!BusinessLogics.IsValidDate(date))
+            {
+                this.Message = "Enter present and future dates only.";
+                return false;
+            }
+            
+            Todo newTodo = new Todo() { Heading = heading, Description = description, Status = status, Date = date, UserId = userId };
+            if (_todoRepo.UpdateTodo(newTodo))
+            {
+                return true;
+            }
+            this.Message = "To do not found";
+            return false;
+        }
         public IEnumerable<Todo> GetPendingTodos(Guid id)
         {
             return _todoRepo.GetToDoByStatus(t => t.Status == TodoStatus.Pending);
